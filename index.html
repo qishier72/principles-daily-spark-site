@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f1e9">
+<meta name="description" content="PRINCIPLES · Daily Spark. 每天读一条原则，把原则变成判断力。">
+<title>PRINCIPLES · Daily Spark</title>
+<style>
+:root{--paper:#f4f1e9;--card:#fbfaf6;--ink:#252821;--muted:#77786f;--line:#dedbd1;--accent:#58664e;--accent-soft:#e8ebe3;--gold:#a88d5a;--shadow:0 20px 60px rgba(40,42,34,.08)}
+*{box-sizing:border-box}
+html{background:var(--paper);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:radial-gradient(ellipse at 50% -10%,#fffdf8 0%,var(--paper) 58%);min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+.shell{width:min(100% - 36px,620px);margin:0 auto;padding:28px 0 calc(34px + env(safe-area-inset-bottom))}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:42px}
+.brand{display:flex;align-items:center;gap:11px}
+.brandmark{width:34px;height:34px;border:1px solid #a9aa9d;border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-size:17px;color:var(--accent)}
+.brandname{font-size:12px;letter-spacing:.24em;font-weight:700}
+.brandsub{font-size:9px;color:var(--muted);letter-spacing:.16em;margin-top:4px}
+.top-link{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:8px 13px;font-size:11px;letter-spacing:.05em}
+.intro{margin-bottom:26px}
+.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--accent);font-weight:700}
+h1{font-family:"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif;font-weight:500;font-size:clamp(27px,7vw,37px);letter-spacing:.02em;line-height:1.35;margin:13px 0 8px}
+.intro p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}
+.date-line{display:flex;justify-content:space-between;align-items:center;margin:26px 2px 12px;font-size:11px;color:var(--muted)}
+.today-label{display:flex;align-items:center;gap:7px;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.quote-card{position:relative;overflow:hidden;border:1px solid #e2ded3;border-radius:19px;background:var(--card);box-shadow:var(--shadow);padding:28px 25px 23px;min-height:300px;display:flex;flex-direction:column;transition:transform .25s ease,opacity .25s ease}
+.quote-card.changing{opacity:.45;transform:translateY(5px)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.category{font-size:10px;letter-spacing:.14em;color:var(--accent);border:1px solid #d9dfd3;background:var(--accent-soft);padding:6px 10px;border-radius:999px}
+.quote-index{font-size:10px;color:#a3a095;letter-spacing:.1em}
+.quote-mark{font-family:Georgia,serif;font-size:64px;line-height:.75;color:#d8d3c6;margin-top:32px;height:35px}
+.quote-text{font-family:"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif;font-size:clamp(23px,5.8vw,30px);font-weight:500;line-height:1.68;letter-spacing:.015em;margin:3px 0 30px;white-space:pre-wrap;overflow-wrap:anywhere}
+.card-foot{margin-top:auto;padding-top:17px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.author{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:13px;color:#66675f;letter-spacing:.08em}
+.save-btn{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--muted);font-size:11px;padding:7px}
+.save-btn svg{width:15px;height:15px}
+.save-btn.active{color:var(--gold)}
+.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:15px}
+.action{min-height:48px;border:1px solid var(--line);border-radius:12px;background:rgba(251,250,246,.75);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;transition:all .15s ease}
+.action:active,.action:hover{border-color:#a9b09f;background:#fdfcf8}
+.action.primary{background:var(--accent);border-color:var(--accent);color:white}
+.action svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:13px}
+.nav-btn{border:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:11px;display:flex;align-items:center;gap:6px}
+.nav-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8}
+.progress{height:2px;background:#e4e0d6;border-radius:4px;overflow:hidden;margin-top:10px}
+.progress>span{height:100%;display:block;background:#89917e;width:0;transition:width .2s}
+.tools{display:flex;gap:10px;margin-top:32px}
+.tool-card{flex:1;text-align:left;border:1px solid var(--line);background:rgba(251,250,246,.65);border-radius:14px;padding:15px 15px 14px;min-width:0}
+.tool-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.tool-title{font-size:12px;font-weight:650}
+.tool-desc{font-size:10px;color:var(--muted);line-height:1.6}
+.tool-card svg{width:17px;height:17px;stroke:var(--accent);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.footer{margin-top:35px;text-align:center;color:#a09d92;font-size:9px;letter-spacing:.17em}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:20;background:#30352d;color:white;padding:10px 16px;border-radius:999px;font-size:12px;box-shadow:0 8px 30px rgba(0,0,0,.16);transition:all .2s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.overlay{position:fixed;inset:0;background:rgba(24,27,22,.35);backdrop-filter:blur(5px);z-index:30;display:none;align-items:flex-end;justify-content:center;padding:12px}
+.overlay.open{display:flex}
+.sheet{background:var(--card);width:min(100%,620px);max-height:min(84vh,760px);border-radius:22px 22px 15px 15px;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;box-shadow:0 20px 70px rgba(0,0,0,.2);animation:rise .22s ease}
+@keyframes rise{from{transform:translateY(24px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sheet-title{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:21px}
+.close{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--muted);font-size:18px}
+.search{width:100%;border:1px solid var(--line);border-radius:11px;background:#f5f3ed;padding:12px 13px;font-size:13px;outline:none;margin-bottom:12px;color:var(--ink)}
+.search:focus{border-color:#a4aa98}
+.filters{display:flex;gap:7px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.filter{white-space:nowrap;border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 12px;font-size:11px;color:var(--muted)}
+.filter.active{background:var(--accent);border-color:var(--accent);color:white}
+.list{overflow:auto;min-height:80px}
+.item{width:100%;display:block;text-align:left;border:0;border-bottom:1px solid #e9e6de;padding:13px 4px;background:transparent;color:var(--ink)}
+.item.selected{background:#f1f2ec}
+.item-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px}
+.item-cat{font-size:9px;color:var(--accent);letter-spacing:.1em}
+.item-num{font-size:9px;color:#aaa69b}
+.item-text{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:14px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.empty{padding:25px 5px;text-align:center;color:var(--muted);font-size:12px}
+@media(min-width:700px){.shell{padding-top:42px}.topbar{margin-bottom:54px}.quote-card{padding:34px 34px 26px;min-height:340px}.quote-mark{margin-top:40px}.actions{gap:12px}.action{min-height:52px}}
+@media(max-width:390px){.shell{width:calc(100% - 26px);padding-top:20px}.topbar{margin-bottom:32px}.quote-card{padding:22px 19px 19px;min-height:280px}.quote-text{font-size:23px}.tools{gap:8px}.tool-card{padding:12px 11px}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brandmark">P.</div>
+      <div><div class="brandname">PRINCIPLES</div><div class="brandsub">DAILY SPARK · 每日原则</div></div>
+    </div>
+    <button class="top-link" id="browseTop">词条库 ↗</button>
+  </header>
+
+  <section class="intro">
+    <div class="eyebrow">A SMALL DAILY PRACTICE</div>
+    <h1>把原则，变成每天的判断力。</h1>
+    <p>每天读一条，偶尔停下来想一想。<br>让重要的东西，持续留在眼前。</p>
+  </section>
+
+  <div class="date-line">
+    <div class="today-label"><span class="dot"></span><span>DAILY SPARK</span></div>
+    <span id="dateText"></span>
+  </div>
+
+  <section class="quote-card" id="quoteCard" aria-live="polite">
+    <div class="card-top">
+      <span class="category" id="category">原则</span>
+      <span class="quote-index" id="quoteIndex">NO. 01 / 61</span>
+    </div>
+    <div class="quote-mark">“</div>
+    <div class="quote-text" id="quoteText"></div>
+    <div class="card-foot">
+      <div class="author" id="author">—— 原则</div>
+      <button class="save-btn" id="saveBtn" aria-label="收藏词条">
+        <svg viewBox="0 0 24 24"><path d="M12 20.2s-7.2-4.3-9-8.6C1.5 8.1 3.4 4.8 7 4.8c2.1 0 3.7 1.2 5 3 1.3-1.8 2.9-3 5-3 3.6 0 5.5 3.3 4 6.8-1.8 4.3-9 8.6-9 8.6Z"/></svg>
+        <span>收藏</span>
+      </button>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button class="action" id="prevBtn">
+      <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>上一条
+    </button>
+    <button class="action primary" id="shuffleBtn">
+      <svg viewBox="0 0 24 24"><path d="m16 3 4 0 0 4M4 20 20 4M20 14v4h-4M4 4l5 5M15 15l5 5"/></svg>随机切换
+    </button>
+    <button class="action" id="nextBtn">
+      下一条<svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </div>
+  <div class="nav-row">
+    <button class="nav-btn" id="browseBtn">☷　浏览全部词条</button>
+    <button class="nav-btn" id="copyBtn">复制当前词条　⧉</button>
+  </div>
+  <div class="progress"><span id="progressBar"></span></div>
+
+  <section class="tools">
+    <button class="tool-card" id="favoritesBtn">
+      <div class="tool-top"><span class="tool-title">我的收藏</span><svg viewBox="0 0 24 24"><path d="M12 20.2s-7.2-4.3-9-8.6C1.5 8.1 3.4 4.8 7 4.8c2.1 0 3.7 1.2 5 3 1.3-1.8 2.9-3 5-3 3.6 0 5.5 3.3 4 6.8-1.8 4.3-9 8.6-9 8.6Z"/></svg></div>
+      <div class="tool-desc"><span id="favoriteCount">0</span> 条已收藏，留住值得反复看的内容</div>
+    </button>
+    <button class="tool-card" id="allBtn">
+      <div class="tool-top"><span class="tool-title">完整词条库</span><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg></div>
+      <div class="tool-desc">61 条原则与金先生语录，随时查找</div>
+    </button>
+  </section>
+  <footer class="footer">THINK CLEARLY · ACT CONSCIOUSLY</footer>
+</main>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <section class="sheet">
+    <div class="sheet-head">
+      <div class="sheet-title" id="sheetTitle">浏览词条</div>
+      <button class="close" id="closeSheet" aria-label="关闭">×</button>
+    </div>
+    <input class="search" id="searchInput" type="search" placeholder="搜索词条内容…" autocomplete="off">
+    <div class="filters" id="filters">
+      <button class="filter active" data-filter="全部">全部 61</button>
+      <button class="filter" data-filter="原则">原则 47</button>
+      <button class="filter" data-filter="金先生">金先生 14</button>
+      <button class="filter" data-filter="收藏">我的收藏</button>
+    </div>
+    <div class="list" id="quoteList"></div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const QUOTES = [{"id":"p01","text":"理解现实，接受现实，处理现实问题。现实有美好，有残酷","author":"原则"},{"id":"p02","text":"你想要的现实=梦想+现实+决心,梦想和现实并不冲突","author":"原则"},{"id":"p03","text":"让别人了解你","author":"原则"},{"id":"p04","text":"让别人无比清晰地看到你在做什么，为什么这么做（极度透明）——不会产生误解——可能招致批评（小障碍）——一定能学到东西","author":"原则"},{"id":"p05","text":"为整体做贡献，你就可能获得回报","author":"原则"},{"id":"p06","text":"剖析自己，找到大；分析整体，找到小","author":"原则"},{"id":"p07","text":"所谓贡献是针对那些大部分在某些方面不如你的人，而比你强的人不需要你的贡献，所以要用你掌握的大去覆盖大部分人的小","author":"原则"},{"id":"p08","text":"进化最大化，让自己不断变大","author":"原则"},{"id":"p09","text":"这不对，贫穷的时代早就过去了，一定是哪里出了问题","author":"原则"},{"id":"p10","text":"只要我的基本生活花费能够满足，我就会很快乐","author":"原则"},{"id":"p11","text":"如果你以勤奋和有创造性的方式工作，你几乎可以得到你想要的任何东西，但你不可能同时得到所有东西","author":"原则"},{"id":"p12","text":"成熟意味着你可以放弃一些好的选择，从而追求更好的选择","author":"原则"},{"id":"p13","text":"政府决策者向你承诺他们不会允许货币贬值发生时，不要相信他们","author":"原则"},{"id":"p14","text":"人们的共识是错的","author":"原则"},{"id":"p15","text":"市场变动反映经济变动，而经济变动反映在经济数据中","author":"原则"},{"id":"p16","text":"现金是长期投资产品里最差的一种，因为他会因通胀和税收因素而不断贬值","author":"原则"},{"id":"p17","text":"全天候资产组合---风险平价投资","author":"原则"},{"id":"p18","text":"国家的行为方式更为自私，考虑更不周全。","author":"原则"},{"id":"p19","text":"当国家彼此谈判时，他们是国际象棋比赛的对手，是街市上交易的商人，将自身利益最大化是唯一目标","author":"原则"},{"id":"p20","text":"决策者的行为是为了支持自身选民的利益，而不是符合整体利益","author":"原则"},{"id":"p21","text":"我们一生会不断遇到问题，犯下错误，并发现自身的各种弱点","author":"原则"},{"id":"p22","text":"将那些得到你想要的东西的人作为范例，努力分析潜藏在他们成就背后的因果关系模式","author":"原则"},{"id":"p23","text":"从 “我是对的” 到 “我怎么知道我是对的”","author":"原则"},{"id":"p24","text":"找到与我观点不同的最聪明的人，努力理解他们的推理","author":"原则"},{"id":"p25","text":"归纳原则，普适化，系统化","author":"原则"},{"id":"p26","text":"平衡风险来保持较大的回报","author":"原则"},{"id":"p27","text":"对自己的惨痛错误进行反思，并珍视由此总结出的原则的价值","author":"原则"},{"id":"p28","text":"我做事的方式是试错：犯错，找出错误的原因，总结出新的原则，最终成功","author":"原则"},{"id":"p29","text":"大多数痛苦都有其他人在其他时间、其他地方经历过","author":"原则"},{"id":"p30","text":"体验痛苦，然后探索大自然希望通过痛苦给我什么教益","author":"原则"},{"id":"p31","text":"喜爱自己的痛苦，这个过程让你卷入快速学习，享受从犯错中学习的愉悦","author":"原则"},{"id":"p32","text":"每一个痛苦（问题或错误）解决掉，你都获得一块宝石，帮助你以后避免同样问题","author":"原则"},{"id":"p33","text":"当真相与现实不符，大多数人抗拒真相，也就是虚构美好，自欺欺人","author":"原则"},{"id":"p34","text":"几乎所有的事情都是情景再现","author":"原则"},{"id":"p35","text":"失去我如此关心的人，我为自己而工作的梦想差一点就要毁掉，对我来说都是毁灭性的","author":"原则"},{"id":"p36","text":"如果不想带着再次遭遇重大挫折的高概率继续前行的话，我就必须客观看待自己，并做出改变","author":"原则"},{"id":"p37","text":"大多数人都有一种情绪障碍，不愿坦率地面对自身的问题和弱点","author":"原则"},{"id":"p38","text":"一个塑造者通常会在别人的质疑和反对之下提出独特和有价值的愿景，并以美好的方式将其实现","author":"原则"},{"id":"p39","text":"独立思考者，不让任何东西或人妨碍自己追求目标","author":"原则"},{"id":"p40","text":"对于事情应该怎么做，头脑里有十分坚定的规划，同时在现实中检验和调整做法","author":"原则"},{"id":"p41","text":"极为坚韧，相对于他们在追求梦想过程中经历的痛苦而言，实现梦想的决心更强烈","author":"原则"},{"id":"p42","text":"关于未来的视野要比多数人宽广，或者他们自己有这样的视野，或者善于从能看到更多东西的人那里学习","author":"原则"},{"id":"p43","text":"他们能同时看到大图景和小细节以及中间层次，并能综合在不同层次上总结的观点","author":"原则"},{"id":"p44","text":"创造性、系统性、现实性在他们身上合而为一","author":"原则"},{"id":"p45","text":"既是坚决的，又是开明的","author":"原则"},{"id":"p46","text":"对自己的视野充满热情，对表现一般的手下不能容忍，同时想给世界带来巨大、有益的影响","author":"原则"},{"id":"p47","text":"面对实现自己的目标还是取悦他人（或不让他人失望）时，他们都会选择实现自己的目标","author":"原则"},{"id":"j01","text":"确切的知道心里渴望的是什么","author":"金先生"},{"id":"j02","text":"成功的人之所以成功，就是因为他们一直梦想着自己成功的那一天，不停的想象着自己实现了理想时的情形。","author":"金先生"},{"id":"j03","text":"最好根本不申请消费贷款，所有的消费贷款都是不明智的","author":"金先生"},{"id":"j04","text":"消费前问自己：这真的有必要吗","author":"金先生"},{"id":"j05","text":"将扣除生活费后剩下的钱的一半存起来，剩下的一半用于支付消费和贷款","author":"金先生"},{"id":"j06","text":"无论什么时候，不要把希望只寄托在一份工作上","author":"金先生"},{"id":"j07","text":"肯定会遇到困难，坚定不移贯彻自己的计划","author":"金先生"},{"id":"j08","text":"只有在逆境中，一切才能见分晓，这就是为什么不是人人都能赚到钱","author":"金先生"},{"id":"j09","text":"每天，不间断去做对你的未来意义重大的事情","author":"金先生"},{"id":"j10","text":"每天，记录我的成功，并不间断地设想我的未来","author":"金先生"},{"id":"j11","text":"决定做一件事情，你必须在72小时内完成","author":"金先生"},{"id":"j12","text":"把精力集中在你知道的，能做的和拥有的东西上","author":"金先生"},{"id":"j13","text":"成功日记,朝着积极的目标去思考的时候，就不会心生畏惧","author":"金先生"},{"id":"j14","text":"钱应该下很多金蛋","author":"金先生"}];
+const $ = function(id){return document.getElementById(id)};
+const state = { currentId:null, filter:"全部", query:"" };
+const savedKey = "principles-daily-spark-favorites-v1";
+const historyKey = "principles-daily-spark-current-v1";
+function getSaved(){try{return JSON.parse(localStorage.getItem(savedKey)||"[]")}catch(e){return []}}
+function setSaved(ids){localStorage.setItem(savedKey,JSON.stringify(ids));$("favoriteCount").textContent=ids.length}
+function current(){return QUOTES.find(function(q){return q.id===state.currentId})||QUOTES[0]}
+function currentPool(){
+ let pool=QUOTES.slice();
+ if(state.filter==="原则"||state.filter==="金先生") pool=pool.filter(function(q){return q.author===state.filter});
+ if(state.filter==="收藏"){const ids=getSaved();pool=pool.filter(function(q){return ids.indexOf(q.id)>=0})}
+ if(state.query){const s=state.query.toLowerCase();pool=pool.filter(function(q){return (q.text+" "+q.author).toLowerCase().indexOf(s)>=0})}
+ return pool;
+}
+function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(function(){el.classList.remove("show")},1900)}
+function updateCard(){
+ const q=current();const index=QUOTES.findIndex(function(x){return x.id===q.id})+1;
+ $("category").textContent=q.author;
+ $("quoteIndex").textContent="NO. "+String(index).padStart(2,"0")+" / "+QUOTES.length;
+ $("quoteText").textContent=q.text;
+ $("author").textContent="—— "+q.author;
+ $("progressBar").style.width=(index/QUOTES.length*100)+"%";
+ const saved=getSaved();const active=saved.indexOf(q.id)>=0;
+ $("saveBtn").classList.toggle("active",active);
+ $("saveBtn").querySelector("span").textContent=active?"已收藏":"收藏";
+ $("favoriteCount").textContent=saved.length;
+ document.title="PRINCIPLES · "+q.author;
+ localStorage.setItem(historyKey,q.id);
+}
+function setCurrent(id,animate){
+ if(!QUOTES.some(function(q){return q.id===id}))return;
+ const card=$("quoteCard");
+ if(animate){card.classList.add("changing");setTimeout(function(){state.currentId=id;updateCard();card.classList.remove("changing")},100)}
+ else{state.currentId=id;updateCard()}
+ const url=new URL(window.location.href);url.searchParams.set("id",id);history.replaceState(null,"",url.toString());
+}
+function move(step){
+ const pool=currentPool();if(!pool.length){toast("当前分类没有词条");return}
+ let i=pool.findIndex(function(q){return q.id===state.currentId});if(i<0)i=0;
+ setCurrent(pool[(i+step+pool.length)%pool.length].id,true);
+}
+function shuffle(){
+ const pool=currentPool().filter(function(q){return q.id!==state.currentId});
+ if(!pool.length){toast("当前分类只有这一条");return}
+ const q=pool[Math.floor(Math.random()*pool.length)];setCurrent(q.id,true);
+}
+async function copyCurrent(){
+ const q=current();const text=q.text+"\n\n—— "+q.author;
+ try{await navigator.clipboard.writeText(text);toast("已复制词条")}
+ catch(e){const area=document.createElement("textarea");area.value=text;area.style.position="fixed";area.style.opacity="0";document.body.appendChild(area);area.select();try{document.execCommand("copy");toast("已复制词条")}catch(err){toast("复制失败，请长按文字复制")}area.remove()}
+}
+function toggleFavorite(){
+ const q=current();let ids=getSaved();if(ids.indexOf(q.id)>=0){ids=ids.filter(function(id){return id!==q.id});toast("已取消收藏")}else{ids.push(q.id);toast("已加入收藏")}
+ setSaved(ids);updateCard();if($("overlay").classList.contains("open"))renderList();
+}
+function renderList(){
+ const pool=currentPool();const list=$("quoteList");list.innerHTML="";
+ if(!pool.length){list.innerHTML='<div class="empty">没有找到匹配的词条</div>';return}
+ pool.forEach(function(q){
+   const index=QUOTES.findIndex(function(x){return x.id===q.id})+1;
+   const b=document.createElement("button");b.className="item"+(q.id===state.currentId?" selected":"");
+   const top=document.createElement("div");top.className="item-top";
+   const cat=document.createElement("span");cat.className="item-cat";cat.textContent=q.author;
+   const num=document.createElement("span");num.className="item-num";num.textContent=String(index).padStart(2,"0")+" / 61";
+   const t=document.createElement("div");t.className="item-text";t.textContent=q.text;
+   top.append(cat,num);b.append(top,t);
+   b.addEventListener("click",function(){setCurrent(q.id,true);closeSheet()});
+   list.appendChild(b);
+ });
+}
+function openSheet(filter){
+ if(filter){state.filter=filter;state.query="";$("searchInput").value=""}
+ $("overlay").classList.add("open");document.body.style.overflow="hidden";
+ Array.from(document.querySelectorAll(".filter")).forEach(function(b){b.classList.toggle("active",b.dataset.filter===state.filter)});
+ $("sheetTitle").textContent=state.filter==="收藏"?"我的收藏":"浏览词条";
+ renderList();
+}
+function closeSheet(){$("overlay").classList.remove("open");document.body.style.overflow="";state.filter="全部";state.query="";$("searchInput").value="";Array.from(document.querySelectorAll(".filter")).forEach(function(b){b.classList.toggle("active",b.dataset.filter==="全部")})}
+$("prevBtn").addEventListener("click",function(){move(-1)});
+$("nextBtn").addEventListener("click",function(){move(1)});
+$("shuffleBtn").addEventListener("click",shuffle);
+$("copyBtn").addEventListener("click",copyCurrent);
+$("saveBtn").addEventListener("click",toggleFavorite);
+$("browseBtn").addEventListener("click",function(){openSheet("全部")});
+$("browseTop").addEventListener("click",function(){openSheet("全部")});
+$("allBtn").addEventListener("click",function(){openSheet("全部")});
+$("favoritesBtn").addEventListener("click",function(){openSheet("收藏")});
+$("closeSheet").addEventListener("click",closeSheet);
+$("overlay").addEventListener("click",function(e){if(e.target===$("overlay"))closeSheet()});
+$("searchInput").addEventListener("input",function(e){state.query=e.target.value;renderList()});
+Array.from(document.querySelectorAll(".filter")).forEach(function(b){
+ b.addEventListener("click",function(){
+  state.filter=b.dataset.filter;
+  Array.from(document.querySelectorAll(".filter")).forEach(function(x){x.classList.toggle("active",x===b)});
+  $("sheetTitle").textContent=state.filter==="收藏"?"我的收藏":"浏览词条";
+  renderList();
+ });
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet();if(!$("overlay").classList.contains("open")&&e.key==="ArrowLeft")move(-1);if(!$("overlay").classList.contains("open")&&e.key==="ArrowRight")move(1)});
+const dt=new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Shanghai",year:"numeric",month:"long",day:"numeric",weekday:"long"});
+$("dateText").textContent=dt.format(new Date());
+setSaved(getSaved());
+const params=new URLSearchParams(window.location.search);
+const requested=params.get("id");
+let initial=requested&&QUOTES.some(function(q){return q.id===requested})?requested:localStorage.getItem(historyKey);
+if(!initial||!QUOTES.some(function(q){return q.id===initial})){
+ const day=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+ let hash=0;for(let i=0;i<day.length;i++)hash=(hash*31+day.charCodeAt(i))>>>0;
+ initial=QUOTES[hash%QUOTES.length].id;
+}
+state.currentId=initial;updateCard();
+</script>
+</body>
+</html>
